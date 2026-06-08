@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter App by Umesh</title>
+    <style>
+        *{
+            font-size:50px;
+            text-align: center;
+            font-family: Cambria;
+        }
+        body{
+            background-color: aliceblue;
+        }
+        .fc{
+            border:solid;
+            padding:1.5%;
+            width:60%;
+            margin: auto;
+            border-radius: 30px;
+            background-color: bisque;
+        }
+        input[type=radio]{height: 0.6em;width: 2.5%;}
+    </style>
+    <script>
+        function convert(event)
+        {
+            event.preventDefault();
+            let temp =document.getElementById("id_temp");
+            let c2f= document.getElementById("id_c2f");
+            let f2c=document.getElementById("id_f2c");
+            let msg=document.getElementById("id_msg");
+
+            if(temp.value==="")
+            {
+                alert("Please enter Temp");
+                msg.textContent="";
+                temp.focus();
+                return;
+            }
+            let t=parseFloat(temp.value);
+
+            if(c2f.checked)
+            {
+                let fah=(t*1.8)+32;
+                let ans="fah="+fah.toFixed(2);
+                msg.textContent=ans;
+            }
+            else if(f2c.checked)
+            {
+                let cel =(t-32)/1.8
+                let ans ="cel="+cel.toFixed(2);
+                msg.textContent=ans;
+            }
+
+        }
+    </script>
+</head>
+<body>
+    <h1>Temperature Converter App</h1>
+    <div class="fc">
+        <form onsubmit="convert(event)">
+            <input type="number" step="0.01" id="id_temp" placeholder="Enter Temp"/>
+            <br/><br/>
+            <input type="radio" name="c" id="id_c2f" checked=true/>
+            Celcius 2 Feh
+            <input type="radio" name="c" id="id_f2c"/>
+            Feh 2 Cel
+            <br/><br/>
+            <input type ="submit" value="convert"/>
+        </form>
+    </div>
+    <h2 id="id_msg"></h2>
+</body>
+</html>
